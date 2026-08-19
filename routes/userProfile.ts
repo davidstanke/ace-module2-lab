@@ -58,6 +58,9 @@ export function getUserProfile () {
         if (!code) {
           throw new Error('Username is null')
         }
+        if (code.length > 100 || !/^[0-9+\-*/%()\s.]*$/.test(code)) {
+          throw new Error('Invalid characters or too long expression')
+        }
         username = eval(code) // eslint-disable-line no-eval
       } catch (err) {
         username = '\\' + username
